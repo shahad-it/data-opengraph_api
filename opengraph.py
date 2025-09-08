@@ -5,11 +5,14 @@ Client of the Wagon OpenGraph API
 
 import requests
 
-def fetch_metadata(url):
-    """
-    Returns the "data" dictionary of OpenGraph metadata found in HTML of given url
-    """
-    pass  # YOUR CODE HERE
+def fetch_metadata(url: str) -> dict:
+    """Fetch OpenGraph metadata from a given URL using Le Wagon API."""
+    api_url = "https://opengraph.lewagon.com/"
+    response = requests.get(api_url, params={"url": url}, timeout=10)
+    if response.status_code == 200:
+        return response.json().get("data", {})
+    return {}
+
 
 # # To manually test, uncomment the following lines and run `python opengraph.py`:
 # if __name__ == "__main__":
